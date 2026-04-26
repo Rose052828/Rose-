@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字在@自在 | 写作流程、技巧与工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-blue: #A8D8EA;
+      --sky-blue-light: #C5E8F5;
+      --sky-blue-dark: #7BBCD6;
+      --pink-light: #FFE4E9;
+      --pink: #FFB6C1;
+      --pink-warm: #FFCCD5;
+      --cream: #FFFAF7;
+      --cream-warm: #FFF5F0;
+      --ink: #3D4852;
+      --ink-light: #606D7A;
+      --ink-faded: #9BA8B4;
+      --blush: #E8A0A8;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 2;
+      font-size: 17px;
+    }
+
+    ::selection {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 250, 247, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 216, 234, 0.3);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transform: translateY(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    nav.visible {
+      transform: translateY(0);
+    }
+
+    .nav-logo {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.6rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--sky-blue), var(--pink));
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--cream) 0%, var(--pink-light) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(ellipse at 10% 20%, rgba(168, 216, 234, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 228, 233, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Floating decorative elements */
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(168, 216, 234, 0.3) 0%, transparent 70%);
+      top: 10%;
+      left: 5%;
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, transparent 70%);
+      top: 60%;
+      right: 10%;
+      animation-delay: -2s;
+    }
+
+    .shape-3 {
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(200, 216, 245, 0.4) 0%, transparent 70%);
+      bottom: 20%;
+      left: 15%;
+      animation-delay: -4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+
+    .hero-content {
+      max-width: 850px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-ornament {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 4rem;
+      background: linear-gradient(135deg, var(--sky-blue-dark), var(--blush));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: clamp(3.5rem, 10vw, 6rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.2s forwards;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--sky-blue-dark) 0%, var(--blush) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      color: var(--ink-light);
+      font-weight: 400;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.4s forwards;
+    }
+
+    .hero-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      color: var(--ink-light);
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 2.5rem 3rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      border: 1px solid rgba(168, 216, 234, 0.3);
+      box-shadow: 0 10px 40px rgba(168, 216, 234, 0.15);
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.6s forwards;
+      position: relative;
+    }
+
+    .hero-quote::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      color: var(--pink);
+      position: absolute;
+      top: 0.5rem;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .hero-quote cite {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      font-style: normal;
+      color: var(--ink-faded);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink-faded);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 0.8s forwards;
+    }
+
+    .scroll-indicator span {
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-indicator::after {
+      content: '';
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--sky-blue), var(--pink), transparent);
+      animation: scrollPulse 2.5s ease infinite;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* Section Styling */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--blush);
+      letter-spacing: 0.3em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-desc {
+      color: var(--ink-light);
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    /* Process Section */
+    .process-section {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--pink-light) 50%, var(--cream) 100%);
+      margin: 0;
+      max-width: none;
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .process-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--sky-blue), transparent);
+    }
+
+    .process-section > * {
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .process-card {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2.5rem;
+      border-radius: 24px;
+      position: relative;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(168, 216, 234, 0.2);
+      box-shadow: 0 4px 20px rgba(168, 216, 234, 0.1);
+    }
+
+    .process-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(255, 182, 193, 0.2);
+      border-color: rgba(255, 182, 193, 0.4);
+    }
+
+    .process-card::before {
+      content: attr(data-phase);
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--pink-light);
+      line-height: 1;
+    }
+
+    .process-card h3 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .process-card p {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .process-card ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    .process-card li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--ink-light);
+    }
+
+    .process-card li::before {
+      content: '◈';
+      position: absolute;
+      left: 0;
+      color: var(--sky-blue-dark);
+      font-size: 0.8rem;
+    }
+
+    /* Techniques Section */
+    .techniques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .technique-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(168, 216, 234, 0.15);
+      box-shadow: 0 4px 20px rgba(168, 216, 234, 0.08);
+    }
+
+    .technique-card:hover {
+      border-color: var(--sky-blue);
+      box-shadow: 0 15px 40px rgba(168, 216, 234, 0.15);
+    }
+
+    .technique-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sky-blue), var(--pink));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .technique-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .technique-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .technique-card h3 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .technique-card p {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .technique-tip {
+      background: linear-gradient(135deg, var(--sky-blue-light) 0%, var(--pink-light) 100%);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      color: var(--ink);
+    }
+
+    .technique-tip strong {
+      color: var(--ink);
+    }
+
+    /* Tools Section */
+    .tools-section {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--sky-blue-light) 30%, var(--pink-light) 70%, var(--cream) 100%);
+      margin: 0;
+      max-width: none;
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .tools-section > * {
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tools-section .section-title {
+      background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tools-section .section-desc {
+      color: var(--ink-light);
+    }
+
+    .tools-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+      justify-content: center;
+    }
+
+    .tool-category-btn {
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(168, 216, 234, 0.3);
+      color: var(--ink-light);
+      padding: 0.6rem 1.5rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .tool-category-btn:hover,
+    .tool-category-btn.active {
+      background: linear-gradient(135deg, var(--sky-blue) 0%, var(--pink) 100%);
+      border-color: transparent;
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(168, 216, 234, 0.3);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tool-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 216, 234, 0.2);
+      padding: 1.75rem;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .tool-card:hover {
+      background: var(--white);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(168, 216, 234, 0.2);
+    }
+
+    .tool-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .tool-name {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+    }
+
+    .tool-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      background: linear-gradient(135deg, var(--sky-blue) 0%, var(--pink) 100%);
+      color: var(--white);
+      border-radius: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .tool-desc {
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .tool-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-faded);
+      font-size: 0.85rem;
+      padding: 0.3rem 0;
+    }
+
+    .tool-feature::before {
+      content: '✦';
+      color: var(--sky-blue-dark);
+      font-size: 0.7rem;
+    }
+
+    /* Exercises Section */
+    .exercises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .exercise-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      border: 1px solid rgba(255, 182, 193, 0.2);
+      box-shadow: 0 4px 20px rgba(255, 182, 193, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.15);
+    }
+
+    .exercise-number {
+      position: absolute;
+      top: -0.75rem;
+      left: 2rem;
+      background: linear-gradient(135deg, var(--sky-blue) 0%, var(--pink) 100%);
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      padding: 0.3rem 1rem;
+      border-radius: 15px;
+      letter-spacing: 0.1em;
+    }
+
+    .exercise-card h3 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      margin-top: 0.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .exercise-card p {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .exercise-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--ink-faded);
+    }
+
+    .exercise-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Pitfalls Section */
+    .pitfalls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pitfall-card {
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 16px;
+      border-left: 4px solid;
+      border-image: linear-gradient(180deg, var(--sky-blue), var(--pink)) 1;
+      box-shadow: 0 4px 15px rgba(168, 216, 234, 0.1);
+    }
+
+    .pitfall-card h4 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--ink);
+    }
+
+    .pitfall-card p {
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .pitfall-solution {
+      background: linear-gradient(135deg, var(--sky-blue-light) 0%, var(--pink-light) 100%);
+      padding: 1rem;
+      font-size: 0.9rem;
+      border-radius: 10px;
+    }
+
+    .pitfall-solution strong {
+      color: var(--ink);
+    }
+
+    /* Prompts Section */
+    .prompts-section {
+      background: linear-gradient(135deg, var(--sky-blue-light) 0%, var(--pink-light) 50%, var(--cream) 100%);
+      margin: 0;
+      max-width: none;
+      padding: 6rem 2rem;
+    }
+
+    .prompts-section > * {
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .prompts-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .prompt-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(15px);
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(168, 216, 234, 0.1);
+    }
+
+    .prompt-card:hover {
+      background: var(--white);
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(255, 182, 193, 0.2);
+    }
+
+    .prompt-card h4 {
+      font-family: 'Ma Shan Zheng', cursive;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink);
+    }
+
+    .prompt-card h4::before {
+      content: '✧';
+      color: var(--blush);
+    }
+
+    .prompt-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    .prompt-action {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--sky-blue-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Resources Section */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .resource-card {
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid rgba(168, 216, 234, 0.15);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(168, 216, 234, 0.08);
+    }
+
+    .resource-card:hover {
+      border-color: var(--pink);
+      box-shadow: 0 15px 35px rgba(255, 182, 193, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .resource-type {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      background: linear-gradient(135deg, var(--sky-blue) 0%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .resource-card h3 {
+      font-family: 'Ma Shan Zheng', 'Noto Serif SC', cursive;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .resource-card p {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .resource-link {
+      background: linear-gradient(135deg, var(--sky-blue) 0%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s ease;
+      font-weight: 500;
+    }
+
+    .resource-link:hover {
+      gap: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(180deg, var(--cream) 0%, var(--pink-light) 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--sky-blue), var(--pink), transparent);
+    }
+
+    .footer-quote {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.2rem;
+      max-width: 550px;
+      margin: 0 auto 2rem;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--blush);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--ink-faded);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .hero {
+        padding: 3rem 1.5rem;
+      }
+
+      .hero-quote {
+        font-size: 1rem;
+        padding: 2rem 1.5rem;
+      }
+
+      .hero-quote::before {
+        font-size: 3rem;
+        top: 0.25rem;
+        left: 0.5rem;
+      }
+
+      .techniques-grid,
+      .tools-grid,
+      .exercises-grid,
+      .prompts-container,
+      .resources-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-shape {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">字在@自在</a>
+    <ul class="nav-links">
+      <li><a href="#process">写作流程</a></li>
+      <li><a href="#techniques">写作技巧</a></li>
+      <li><a href="#tools">写作工具</a></li>
+      <li><a href="#exercises">写作练习</a></li>
+      <li><a href="#prompts">写作灵感</a></li>
+      <li><a href="#resources">资源推荐</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="hero-content">
+      <div class="hero-ornament">字</div>
+      <h1>字在<span>@</span>自在</h1>
+      <p class="hero-subtitle">探索写作的艺术，从构思到完稿，从技巧到工具</p>
+      <blockquote class="hero-quote">
+        写作是将灵魂的碎片编织成文字的艺术。每一个词都是一颗星，照亮读者心中的夜空。
+        <cite>— 字在@自在</cite>
+      </blockquote>
+    </div>
+    <div class="scroll-indicator">
+      <span>向下探索</span>
+    </div>
+  </section>
+
+  <!-- Writing Process Section -->
+  <section class="process-section" id="process">
+    <div class="section-header reveal">
+      <span class="section-number">第一章</span>
+      <h2 class="section-title">写作流程</h2>
+      <p class="section-desc">写作并非一蹴而就，而是一场精心策划的旅程。了解每个阶段，能让你的写作更加从容。</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-card reveal" data-phase="01">
+        <h3>预写作阶段</h3>
+        <p>在正式落笔之前，一切思考和准备都在这个阶段完成。它是写作成功的基石。</p>
+        <ul>
+          <li>自由写作，打破心理障碍</li>
+          <li>思维导图，梳理主题脉络</li>
+          <li>资料收集与主题研究</li>
+          <li>确定写作目的与受众</li>
+          <li>列出大纲与核心论点</li>
+        </ul>
+      </div>
+
+      <div class="process-card reveal" data-phase="02">
+        <h3>初稿阶段</h3>
+        <p>这个阶段的唯一目标是：写出初稿。不要追求完美，让思绪自由流淌。</p>
+        <ul>
+          <li>定时写作，如25分钟专注写</li>
+          <li>接受"糟糕的初稿"是正常的</li>
+          <li>不停笔，让写作流不中断</li>
+          <li>先写最吸引你的部分</li>
+          <li>标注不确定的地方继续前进</li>
+        </ul>
+      </div>
+
+      <div class="process-card reveal" data-phase="03">
+        <h3>修改阶段</h3>
+        <p>好文章是改出来的。初稿之后，退后一步，以读者的视角审视你的作品。</p>
+        <ul>
+          <li>搁置一两天后再修改</li>
+          <li>检查结构与逻辑流畅度</li>
+          <li>审视论点是否充分展开</li>
+          <li>删除冗余，保留精华</li>
+          <li>大声朗读发现不自然处</li>
+        </ul>
+      </div>
+
+      <div class="process-card reveal" data-phase="04">
+        <h3>编辑阶段</h3>
+        <p>这是最后的精修阶段，关注语言细节，让文字更加精准、优雅。</p>
+        <ul>
+          <li>逐字逐句检查语法错误</li>
+          <li>优化句式，避免单调</li>
+          <li>检查用词准确性</li>
+          <li>统一文风和语气</li>
+          <li>请他人阅读获取反馈</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Techniques Section -->
+  <section id="techniques">
+    <div class="section-header reveal">
+      <span class="section-number">第二章</span>
+      <h2 class="section-title">写作技巧</h2>
+      <p class="section-desc">掌握核心写作技巧，让你的文字拥有打动人心的力量。</p>
+    </div>
+
+    <div class="techniques-grid">
+      <div class="technique-card reveal">
+        <span class="technique-icon">🎭</span>
+        <h3>叙事技巧</h3>
+        <p>故事是写作的灵魂。学会叙事技巧，让你的文字拥有牵引读者情绪的力量。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>运用时间线安排、视角选择、悬念设置、情节张力等手法，打造引人入胜的叙事结构。
+        </div>
+      </div>
+
+      <div class="technique-card reveal">
+        <span class="technique-icon">🖌️</span>
+        <h3>描写技巧</h3>
+        <p>好的描写让读者如临其境。通过感官细节，唤醒读者的想象力。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>调动五感（视觉、听觉、嗅觉、触觉、味觉），选择典型细节，用具体的词替代抽象的词。
+        </div>
+      </div>
+
+      <div class="technique-card reveal">
+        <span class="technique-icon">⚖️</span>
+        <h3>说服技巧</h3>
+        <p>无论是议论文还是商业文案，说服力都是核心技能。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>建立可信度、运用逻辑论证、情感诉求、案例支撑、预见并回应反对意见。
+        </div>
+      </div>
+
+      <div class="technique-card reveal">
+        <span class="technique-icon">💬</span>
+        <h3>对话技巧</h3>
+        <p>对话是展示人物性格、推进情节的重要工具，也是最难掌握的技巧之一。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>让人物说话方式体现性格、避免"说到"陷阱、用对话代替叙述、让对话推动情节。
+        </div>
+      </div>
+
+      <div class="technique-card reveal">
+        <span class="technique-icon">🔄</span>
+        <h3>结构技巧</h3>
+        <p>结构是文章的骨架。好的结构让复杂的内容变得清晰易懂。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>开头吸引注意、层层递进或平行展开、过渡自然、结尾有力回扣主题或升华。
+        </div>
+      </div>
+
+      <div class="technique-card reveal">
+        <span class="technique-icon">✨</span>
+        <h3>风格技巧</h3>
+        <p>找到属于你的声音，形成独特的写作风格。</p>
+        <div class="technique-tip">
+          <strong>技巧要点：</strong>保持一致性、用词精准、句式变化、节奏把控、删除不必要的修饰词。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Tools Section -->
+  <section class="tools-section" id="tools">
+    <div class="section-header reveal">
+      <span class="section-number">第三章</span>
+      <h2 class="section-title">写作工具</h2>
+      <p class="section-desc">好的工具让写作事半功倍。从数字工具到传统文具，找到最适合你的组合。</p>
+    </div>
+
+    <div class="tools-categories reveal">
+      <button class="tool-category-btn active" data-category="all">全部</button>
+      <button class="tool-category-btn" data-category="writing">写作软件</button>
+      <button class="tool-category-btn" data-category="notes">笔记管理</button>
+      <button class="tool-category-btn" data-category="research">研究工具</button>
+      <button class="tool-category-btn" data-category="physical">传统文具</button>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card reveal" data-category="writing">
+        <div class="tool-header">
+          <span class="tool-name">Scrivener</span>
+          <span class="tool-tag">专业</span>
+        </div>
+        <p class="tool-desc">专为长篇写作设计的软件，支持分章管理、资料库、角色卡片等功能。</p>
+        <div class="tool-feature"> corkboard MODE</div>
+        <div class="tool-feature"> 无限层级文件夹</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="writing">
+        <div class="tool-header">
+          <span class="tool-name">Ulysses</span>
+          <span class="tool-tag">苹果生态</span>
+        </div>
+        <p class="tool-desc">Apple生态最强大的写作应用，纯净的写作界面，优秀的专注模式。</p>
+        <div class="tool-feature"> 纯文本编辑</div>
+        <div class="tool-feature"> iCloud同步</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="writing">
+        <div class="tool-header">
+          <span class="tool-name">Obsidian</span>
+          <span class="tool-tag">双链笔记</span>
+        </div>
+        <p class="tool-desc">基于Markdown的笔记工具，支持双向链接，适合构建个人知识网络。</p>
+        <div class="tool-feature"> 双向链接</div>
+        <div class="tool-feature"> 插件生态丰富</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="notes">
+        <div class="tool-header">
+          <span class="tool-name">Notion</span>
+          <span class="tool-tag">全能</span>
+        </div>
+        <p class="tool-desc">集笔记、数据库、任务管理于一体的全能工具，适合项目管理与写作规划。</p>
+        <div class="tool-feature"> 数据库视图</div>
+        <div class="tool-feature"> 模板丰富</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="notes">
+        <div class="tool-header">
+          <span class="tool-name">Bear</span>
+          <span class="tool-tag">优雅</span>
+        </div>
+        <p class="tool-desc">优雅的Markdown笔记应用，标签管理强大，界面设计精美。</p>
+        <div class="tool-feature"> 标签系统</div>
+        <div class="tool-feature"> 主题皮肤</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="research">
+        <div class="tool-header">
+          <span class="tool-name">Zotero</span>
+          <span class="tool-tag">学术必备</span>
+        </div>
+        <p class="tool-desc">免费的开源参考文献管理工具，浏览器插件一键抓取文献信息。</p>
+        <div class="tool-feature"> 文献元数据</div>
+        <div class="tool-feature"> Word插件</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="research">
+        <div class="tool-header">
+          <span class="tool-name">Readwise</span>
+          <span class="tool-tag">间隔重复</span>
+        </div>
+        <p class="tool-desc">将阅读中的高亮笔记同步并定期提醒复习，让阅读记忆更持久。</p>
+        <div class="tool-feature"> 高亮同步</div>
+        <div class="tool-feature"> 复习提醒</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="physical">
+        <div class="tool-header">
+          <span class="tool-name">Midori Traveler</span>
+          <span class="tool-tag">手账</span>
+        </div>
+        <p class="tool-desc">日本经典笔记本品牌，纸张品质极佳，种类丰富，适合各种用途。</p>
+        <div class="tool-feature"> 羽毛纸</div>
+        <div class="tool-feature"> 多种尺寸</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="physical">
+        <div class="tool-header">
+          <span class="tool-name">Lamy Safari</span>
+          <span class="tool-tag">入门钢笔</span>
+        </div>
+        <p class="tool-desc">德国设计，性价比极高的钢笔，适合练字和日常书写。</p>
+        <div class="tool-feature"> 人体工学</div>
+        <div class="tool-feature"> 多色可选</div>
+      </div>
+
+      <div class="tool-card reveal" data-category="physical">
+        <div class="tool-header">
+          <span class="tool-name">Pilot G2</span>
+          <span class="tool-tag">中性笔</span>
+        </div>
+        <p class="tool-desc">书写流畅，笔墨持久，是作家随身携带的经典之选。</p>
+        <div class="tool-feature"> 0.7mm笔尖</div>
+        <div class="tool-feature"> 多种颜色</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Exercises Section -->
+  <section id="exercises">
+    <div class="section-header reveal">
+      <span class="section-number">第四章</span>
+      <h2 class="section-title">写作练习</h2>
+      <p class="section-desc">刻意练习是提升写作能力的关键。每天花费15分钟，让你的写作肌肉保持活力。</p>
+    </div>
+
+    <div class="exercises-grid">
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 01</span>
+        <h3>晨间自由写作</h3>
+        <p>每天早晨起床后，不要看任何电子设备，直接写10分钟。写下任何浮现在脑海中的内容，不评判，不修改。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 10-15分钟</span>
+          <span>📅 每日</span>
+        </div>
+      </div>
+
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 02</span>
+        <h3>五分钟限时写作</h3>
+        <p>选择一个随机词语或主题，在五分钟内尽可能多地写下相关的内容。训练思维敏捷性和创意爆发力。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 5分钟</span>
+          <span>📅 随时</span>
+        </div>
+      </div>
+
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 03</span>
+        <h3>仿写练习</h3>
+        <p>选择一段你欣赏的作家作品，仔细分析其用词、句式、结构，然后仿写一段相似主题的内容。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 30分钟</span>
+          <span>📅 每周</span>
+        </div>
+      </div>
+
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 04</span>
+        <h3>感官描写训练</h3>
+        <p>选择一个熟悉的场景，用全部五种感官（视觉、听觉、嗅觉、触觉、味觉）各写一段50字的描写。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 20分钟</span>
+          <span>📅 每周</span>
+        </div>
+      </div>
+
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 05</span>
+        <h3>对话改写</h3>
+        <p>将一段叙事性文字改写成对话形式，再将一段对话改写成叙述。感受两种表达方式的转换。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 25分钟</span>
+          <span>📅 每周</span>
+        </div>
+      </div>
+
+      <div class="exercise-card reveal">
+        <span class="exercise-number">练习 06</span>
+        <h3>开头与结尾</h3>
+        <p>为一个故事写五个不同的开头和对应的结尾。训练叙事切入点和收尾能力，找到最有力的表达方式。</p>
+        <div class="exercise-meta">
+          <span>⏱️ 30分钟</span>
+          <span>📅 每周</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Pitfalls Section -->
+  <section id="pitfalls">
+    <div class="section-header reveal">
+      <span class="section-number">第五章</span>
+      <h2 class="section-title">常见写作陷阱</h2>
+      <p class="section-desc">了解这些常见的写作误区，帮助你在写作路上少走弯路。</p>
+    </div>
+
+    <div class="pitfalls-grid">
+      <div class="pitfall-card reveal">
+        <h4>完美主义陷阱</h4>
+        <p>在初稿阶段就追求字字珠玑，导致写作停滞不前。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>记住"初稿即垃圾"是正常的。完成比完美更重要，先写出所有内容再修改。
+        </div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <h4>展示过多，讲述不足</h4>
+        <p>过度依赖细节展示，读者可能失去耐心；该讲述时却还在展示。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>平衡展示与讲述。情感强烈时展示，信息传递时讲述。问自己：这段需要读者"感受"还是"知道"？
+        </div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <h4>人物动机模糊</h4>
+        <p>人物的行为缺乏合理的动机支撑，显得不真实或不可信。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>每个重要行为都要问"为什么"。给人物建立清晰的背景故事和目标。
+        </div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <h4>堆砌形容词</h4>
+        <p>认为多用华丽形容词能让文章更优美，实际上适得其反。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>删除大部分形容词，用更精准的名词和动词替代。"他慢慢地走着"不如"他踱步"。
+        </div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <h4>忽视读者视角</h4>
+        <p>只顾表达自己想说的，没有考虑读者能否理解和接受。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>写完后放置几天，以陌生读者的角度重新阅读，或请他人试读获取反馈。
+        </div>
+      </div>
+
+      <div class="pitfall-card reveal">
+        <h4>开头过于冗长</h4>
+        <p>迟迟不能切入主题，让读者失去阅读兴趣。</p>
+        <div class="pitfall-solution">
+          <strong>解决方案：</strong>删除前两段直接从第三段开始，感受是否更利落。通常开头需要大刀阔斧地删减。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing Prompts Section -->
+  <section class="prompts-section" id="prompts">
+    <div class="section-header reveal">
+      <span class="section-number">第六章</span>
+      <h2 class="section-title">写作灵感</h2>
+      <p class="section-desc">灵感不会凭空出现，但可以通过触发点激活。点击下方卡片，开始你的写作之旅。</p>
+    </div>
+
+    <div class="prompts-container">
+      <div class="prompt-card reveal">
+        <h4>记忆碎片</h4>
+        <p class="prompt-text">描述一个你早已遗忘，但某天突然被气味、声音或触感唤醒的童年记忆。那一刻，你感受到了什么？</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <h4>虚构日记</h4>
+        <p class="prompt-text">如果你是你正在读的那本书的主角，从他的视角写一篇日记。记录今天发生的一件事，以及你的感受。</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <h4>物品故事</h4>
+        <p class="prompt-text">选择一个对你有特殊意义的物品（不一定是贵重的），以它的视角讲述它所见证的一段时光。</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <h4>对话续写</h4>
+        <p class="prompt-text">"你确定要这么做吗？"她看着窗外，声音平静得不像她。于是，你……</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <h4>未来来信</h4>
+        <p class="prompt-text">给五年后的自己写一封信，告诉他你今天做出了什么选择，为什么这些选择对你很重要。</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <h4>场景描写</h4>
+        <p class="prompt-text">午夜时分，咖啡馆即将打烊。只剩下你和那个你一直在躲避的人。四目相对时，服务员走过来说……</p>
+        <div class="prompt-action">开始写作 →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Section -->
+  <section id="resources">
+    <div class="section-header reveal">
+      <span class="section-number">尾声</span>
+      <h2 class="section-title">延伸资源</h2>
+      <p class="section-desc">推荐的书籍、课程和社区，继续你的写作精进之路。</p>
+    </div>
+
+    <div class="resources-grid">
+      <div class="resource-card reveal">
+        <div class="resource-type">书籍</div>
+        <h3>《On Writing》</h3>
+        <p>斯蒂芬·金的半自传体写作指南，短小精悍，却涵盖了写作生涯的一切必需。</p>
+        <a href="#" class="resource-link">了解更多 →</a>
+      </div>
+
+      <div class="resource-card reveal">
+        <div class="resource-type">书籍</div>
+        <h3>《The Elements of Style》</h3>
+        <p>英语写作的圣经，中文译名《风格的要素》。教会你如何用简洁精准的语言表达复杂的思想。</p>
+        <a href="#" class="resource-link">了解更多 →</a>
+      </div>
+
+      <div class="resource-card reveal">
+        <div class="resource-type">书籍</div>
+        <h3>《故事》罗伯特·麦基</h3>
+        <p>被誉为你能买到的最好的故事创作指南。好莱坞编剧入门必读，也适合所有叙事写作者。</p>
+        <a href="#" class="resource-link">了解更多 →</a>
+      </div>
+
+      <div class="resource-card reveal">
+        <div class="resource-type">课程</div>
+        <h3>Coursera: Creative Writing</h3>
+        <p>爱丁堡大学提供的创意写作专项课程，从诗歌到小说，涵盖多种文体。</p>
+        <a href="#" class="resource-link">前往学习 →</a>
+      </div>
+
+      <div class="resource-card reveal">
+        <div class="resource-type">社区</div>
+        <h3>豆瓣写作小组</h3>
+        <p>中文写作者的聚集地，可以找到写作伙伴、获得反馈、参与每日写作挑战。</p>
+        <a href="#" class="resource-link">加入社区 →</a>
+      </div>
+
+      <div class="resource-card reveal">
+        <div class="resource-type">播客</div>
+        <h3>The Writer's Nest</h3>
+        <p>每周一期，邀请职业作家分享他们的写作日常、习惯和创作背后的故事。</p>
+        <a href="#" class="resource-link">订阅收听 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-quote">"写作是将流逝的瞬间凝固成永恒的艺术。愿你在文字中找到自己的声音。"</p>
+    <nav class="footer-nav">
+      <a href="#process">写作流程</a>
+      <a href="#techniques">写作技巧</a>
+      <a href="#tools">写作工具</a>
+      <a href="#exercises">写作练习</a>
+      <a href="#prompts">写作灵感</a>
+      <a href="#resources">延伸资源</a>
+    </nav>
+    <p class="footer-copy">© 2026 字在@自在 · 精心制作</p>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 150;
+        if (elementTop < windowHeight - revealPoint) {
+          el.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Navigation show/hide
+    let lastScroll = 0;
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+
+      if (currentScroll > 100) {
+        navbar.classList.add('visible');
+      } else {
+        navbar.classList.remove('visible');
+      }
+
+      lastScroll = currentScroll;
+    });
+
+    // Tool category filter
+    const categoryBtns = document.querySelectorAll('.tool-category-btn');
+    const toolCards = document.querySelectorAll('.tool-card');
+
+    categoryBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const category = btn.dataset.category;
+
+        toolCards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Prompt card click effect
+    const promptCards = document.querySelectorAll('.prompt-card');
+    promptCards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          card.style.transform = '';
+        }, 150);
+      });
+    });
+  </script>
+</body>
+</html>
